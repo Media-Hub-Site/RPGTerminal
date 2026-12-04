@@ -91,10 +91,12 @@ from utils.console import install_rich_print
 install_rich_print()
 
 from core.menu_log import Juego
+from core.updater import check_and_prompt_update
 
 
 def main():
     try:
+        check_and_prompt_update()
         Juego()
     except (KeyboardInterrupt, SystemExit):
         print("\n\nSaliendo de RPG Terminal. ¡Hasta la próxima!")

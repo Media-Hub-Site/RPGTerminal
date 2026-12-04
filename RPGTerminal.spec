@@ -10,6 +10,7 @@ datas = [
 ] + collect_data_files('pyfiglet')
 
 hiddenimports = [
+    'core.updater',
     'pygame',
     'pyfiglet',
     'pyfiglet.fonts',
@@ -57,6 +58,9 @@ hiddenimports = [
     'utils.data',
     'utils.errors',
 ]
+
+if os.path.isfile('version.json'):
+    datas.append(('version.json', '.'))
 
 a = Analysis(
     ['main.py'],
